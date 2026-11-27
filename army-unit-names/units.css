@@ -1,0 +1,14 @@
+.game-toolbar { flex-wrap: wrap; }
+.set-select { max-width: 100%; }
+.set-select select { max-width: 100%; }
+.unit-guide { margin-top: 18px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 8px; }
+.unit-guide summary { display: flex; align-items: center; gap: 8px; min-height: 44px; list-style: none; cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; }
+.unit-guide summary::-webkit-details-marker { display: none; }
+.unit-guide summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.unit-guide summary .icon { width: 15px; height: 15px; transform: rotate(-90deg); }
+.unit-guide[open] summary .icon { transform: none; }
+.unit-guide table { width: 100%; max-width: 700px; margin-bottom: 16px; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+.unit-guide caption { padding-bottom: 8px; text-align: left; color: var(--text); font-size: 13px; }
+.unit-guide :is(th,td) { border-top: 1px solid var(--rule); padding: 8px 4px; text-align: left; overflow-wrap: break-word; }
+.unit-guide th { color: var(--ink); font-weight: 600; }
+.unit-guide .game-source { margin: 0 0 16px; }

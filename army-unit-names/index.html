@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Compare British Army unit names across the infantry, Royal Artillery and cavalry.">
+  <title>Army Unit Names | Muster | Atlas Reid</title>
+  <link rel="icon" href="../muster.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../practice-game.css">
+  <link rel="stylesheet" href="./units.css">
+  <link rel="stylesheet" href="../shell.css">
+  <script defer src="./content.js"></script>
+  <script defer src="../practice-game.js"></script>
+</head>
+<body class="game-page">
+  <header class="muster-header">
+    <a class="brand" href="https://atlasreid.com/" aria-label="Atlas Reid home">Atlas Reid<span>.</span></a>
+    <h1>Army Unit Names</h1>
+    <nav class="muster-nav" aria-label="Game views">
+      <a class="muster-back" href="../index.html#games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6"/></svg>Muster games</a>
+      <button type="button" data-game-view="practice" aria-pressed="true">Practice</button>
+      <button type="button" data-game-view="study" aria-pressed="false">Study</button>
+    </nav>
+  </header>
+  <main class="muster-content">
+    <p class="muster-intro">Compare the names different branches use for units at the same level, from a platoon or troop up to a battalion or regiment.</p>
+    <div class="game-toolbar">
+      <label for="game-set">Compare branches</label>
+      <div class="set-select"><select id="game-set"></select><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    </div>
+    <div class="game-workspace">
+      <section id="game-panel" aria-label="Learning card"></section>
+      <aside id="game-aside" aria-label="Current set"></aside>
+    </div>
+    <details class="unit-guide">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Compare unit names</summary>
+      <table id="unit-table"><caption>Usual names, from smaller to larger within each branch</caption></table>
+      <a class="game-source" href="https://www.nam.ac.uk/explore/army-organisation">National Army Museum guide to British Army organisation</a>
+    </details>
+    <p id="game-status" class="visually-hidden" role="status"></p>
+    <noscript>Enable JavaScript to study the comparisons and play this game.</noscript>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <h2 id="reset-title">Reset Army Unit Names progress?</h2>
+      <p id="reset-description">This clears your rounds, missed answers and study positions for every branch comparison in this browser.</p>
+      <div class="reset-actions">
+        <button type="submit" value="cancel" autofocus>Cancel</button>
+        <button type="submit" value="reset">Reset progress</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="muster-footer">
+    <span>A Muster game by Atlas Reid</span>
+    <div class="footer-actions">
+      <a href="https://www.army.mod.uk/learn-and-explore/about-the-army/our-people/">British Army unit structure <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="reset-progress" class="reset-trigger" aria-haspopup="dialog" aria-controls="reset-dialog">Reset progress</button>
+    </div>
+    <p id="reset-notice" role="status"></p>
+  </footer>
+</body>
+</html>

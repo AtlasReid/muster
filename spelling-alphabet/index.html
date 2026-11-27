@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Study the NATO code words and practise naming them in a quick round or a full 26-letter round.">
+  <title>Spelling Alphabet | Muster | Atlas Reid</title>
+  <link rel="icon" href="../muster.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../practice-game.css">
+  <link rel="stylesheet" href="../shell.css">
+  <script defer src="./content.js"></script>
+  <script defer src="../practice-game.js"></script>
+</head>
+<body class="game-page alphabet">
+  <header class="muster-header">
+    <a class="brand" href="https://atlasreid.com/" aria-label="Atlas Reid home">Atlas Reid<span>.</span></a>
+    <h1>Spelling Alphabet</h1>
+    <nav class="muster-nav" aria-label="Game views">
+      <a class="muster-back" href="../index.html#games"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></svg>Muster games</a>
+      <button type="button" data-game-view="practice" aria-pressed="true">Practice</button>
+      <button type="button" data-game-view="study" aria-pressed="false">Study</button>
+    </nav>
+  </header>
+  <main class="muster-content">
+    <p class="muster-intro">See a letter and type its NATO code word. Practise six at a time or try the full alphabet.</p>
+    <div class="game-toolbar">
+      <label for="round-length">Round length</label>
+      <div class="set-select"><select id="round-length"><option value="quick">Quick round (6)</option><option value="full">Full alphabet (26)</option></select><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    </div>
+    <div class="game-workspace">
+      <section id="game-panel" aria-label="Learning card"></section>
+      <aside id="game-aside" aria-label="Current set"></aside>
+    </div>
+    <p id="game-status" class="visually-hidden" role="status"></p>
+    <noscript>Enable JavaScript to study the cards and play this game.</noscript>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <h2 id="reset-title">Reset Spelling Alphabet progress?</h2>
+      <p id="reset-description">This clears your quick and full alphabet rounds, missed answers and study position in this browser.</p>
+      <div class="reset-actions">
+        <button type="submit" value="cancel" autofocus>Cancel</button>
+        <button type="submit" value="reset">Reset progress</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="muster-footer">
+    <span>A Muster game by Atlas Reid</span>
+    <div class="footer-actions">
+      <a href="https://www.nato.int/en/about-us/nato-history/history-by-theme/symbols-of-nato/nato-phonetic-alphabet">NATO spelling alphabet <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="reset-progress" class="reset-trigger" aria-haspopup="dialog" aria-controls="reset-dialog">Reset progress</button>
+    </div>
+    <p id="reset-notice" role="status"></p>
+  </footer>
+</body>
+</html>

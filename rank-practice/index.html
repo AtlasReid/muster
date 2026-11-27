@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Learn British Army rank insignia and regimental titles with Rank Recall, a memory game in the Muster collection by Atlas Reid.">
+  <title>Rank Recall · Muster · Atlas Reid</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233a503a'/%3E%3Cpath d='m6 8 10 7 10-7v4l-10 7-10-7zm0 8 10 7 10-7v4l-10 7-10-7z' fill='%23e8ce86'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./scope-picker.css">
+  <link rel="stylesheet" href="./learning.css">
+  <link rel="stylesheet" href="../shell.css">
+  <script defer src="./ranks.js"></script>
+  <script defer src="./titles.js"></script>
+  <script defer src="./insignia.js"></script>
+  <script defer src="./practice.js"></script>
+  <script defer src="./scope-picker.js"></script>
+  <script defer src="./learning.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="cards" viewBox="0 0 24 24"><path d="m6 16-2.4-1.5a2 2 0 0 1-.7-2.7l4.6-8a2 2 0 0 1 2.7-.7L13 4.7"/><rect x="8" y="6" width="12" height="15" rx="2"/><path d="m11.5 12.5 2.5 1.8 2.5-1.8"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M3 5.3c3.4-1.5 6.4-1 9 1.2 2.6-2.2 5.6-2.7 9-1.2v13c-3.3-1.3-6.4-.9-9 1.1-2.6-2-5.7-2.4-9-1.1zM12 6.5v13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5 5"/></symbol>
+      <symbol id="registration" viewBox="0 0 12 12"><path d="M6 .5v11M.5 6h11" fill="none" stroke="currentColor"/></symbol>
+      <symbol id="scale-ticks" viewBox="0 0 52 6"><path d="M1 0v6m5-5v5m5-5v5m5-5v5m5-5v5m5-6v6m5-5v5m5-5v5m5-5v5m5-5v5m5-6v6" fill="none" stroke="currentColor"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m3 8 9-4.5L21 8l-9 4.5zm1 4.5 8 4 8-4m-16 4.3 8 4 8-4"/></symbol>
+      <symbol id="signal" viewBox="0 0 24 24"><path d="M4 18v-4m5 4V9m5 9V5m5 13v-7"/></symbol>
+      <symbol id="clue" viewBox="0 0 24 24"><path d="M8.8 16.4c0-2.1-3-3.4-3-6.7a6.2 6.2 0 0 1 12.4 0c0 3.3-3 4.6-3 6.7zM9.5 20h5"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="retry" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="device" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+      <symbol id="flag" viewBox="0 0 32 20"><path fill="#38486a" d="M0 0h32v20H0z"/><path fill="none" stroke="#f4eee0" stroke-width="4.5" d="m0 0 32 20m0-20L0 20"/><path fill="none" stroke="#a74746" stroke-width="1.4" d="m0 0 32 20m0-20L0 20"/><path fill="none" stroke="#f4eee0" stroke-width="7" d="M16 0v20M0 10h32"/><path fill="none" stroke="#ad4444" stroke-width="4" d="M16 0v20M0 10h32"/></symbol>
+    </defs>
+  </svg>
+  <header class="muster-header">
+    <a class="brand" href="https://atlasreid.com/" aria-label="Atlas Reid home">Atlas Reid<span>.</span></a>
+    <h1 id="page-title">Rank Recall</h1>
+    <nav class="muster-nav" aria-label="Game views">
+      <a class="muster-back" href="../index.html#games"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></svg>Muster games</a>
+      <button type="button" data-view="practice" aria-current="page">Practice</button>
+      <button type="button" data-view="study">Study</button>
+      <button type="button" data-view="library">Library</button>
+    </nav>
+  </header>
+  <main class="muster-content">
+    <p id="subtitle" class="muster-intro">Learn British Army insignia, then put a name to each rank.</p>
+    <div class="practice-controls">
+      <div class="mode-control" role="group" aria-label="Learning topic" id="mode-control">
+        <button type="button" data-mode="badges" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>Insignia</button>
+        <button type="button" data-mode="names" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Regimental names</button>
+      </div>
+      <div class="set-controls">
+        <div class="deck-control" id="scope-control" hidden>
+          <span class="kicker">Scope</span><button type="button" id="scope-button" aria-haspopup="dialog">Royal Artillery</button>
+        </div>
+        <label class="deck-control" id="deck-control">
+          <span class="kicker">Practice set</span>
+          <span class="select-wrap"><svg class="icon"><use href="#layers"/></svg><select id="deck"><option value="Soldier">Soldier ranks</option><option value="Officer">Officer ranks</option><option value="All">All ranks</option></select><svg class="icon"><use href="#down"/></svg></span>
+        </label>
+      </div>
+    </div>
+    <div id="practice-view" class="workspace">
+      <section id="drill" class="panel drill" aria-label="Rank practice question"></section>
+      <aside class="rail" aria-label="Practice resources">
+        <section class="session" id="session" aria-labelledby="session-title"></section>
+        <section class="library-promo panel" aria-labelledby="library-promo-title">
+          <div class="promo-title"><svg class="icon"><use href="#book"/></svg><h2 id="library-promo-title">Rank library</h2></div>
+          <p>Study the badges in order, from the first stripe to the most senior ranks.</p>
+          <div class="samples" id="samples" aria-hidden="true"></div>
+          <button type="button" class="text-link" data-view="library">Explore all 19 ranks <svg class="icon"><use href="#arrow"/></svg></button>
+        </section>
+      </aside>
+    </div>
+    <div id="study-view" class="study-layout" hidden>
+      <section class="panel" id="learn-card" aria-label="Study card"></section>
+      <aside id="learn-contents" class="panel learn-contents" aria-label="Study set"></aside>
+    </div>
+    <div id="library-view" hidden>
+      <div class="library-search" id="library-search" hidden>
+        <label for="title-search" class="sr-only">Search regimental names in this scope</label>
+        <svg class="icon search-glass" aria-hidden="true"><use href="#magnifier"/></svg>
+        <input id="title-search" type="search" placeholder="Search titles, units or ranks">
+        <button id="clear-search" type="button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div id="library-filters" class="filters" role="group" aria-label="Filter the rank library"></div>
+      <div id="library-list"></div>
+    </div>
+  </main>
+  <dialog id="study" aria-labelledby="study-title"></dialog>
+  <dialog id="scope-dialog"></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <h2 id="reset-title">Reset Rank Recall progress?</h2>
+      <p id="reset-description">This clears your insignia and regimental-name rounds, scores, missed answers and study positions in this browser. Your selected units and rank filters are kept.</p>
+      <div class="reset-actions">
+        <button type="submit" value="cancel" autofocus>Cancel</button>
+        <button type="submit" value="reset">Reset progress</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="muster-footer">
+    <div class="footer-credit">A Muster game by Atlas Reid<span id="storage-status"><svg class="icon" aria-hidden="true"><use href="#device"/></svg>Progress saved in this browser</span></div>
+    <div class="footer-actions">
+      <a href="https://www.army.mod.uk/learn-and-explore/ranks/">British Army rank guide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="reset-progress" class="reset-trigger" aria-haspopup="dialog" aria-controls="reset-dialog">Reset progress</button>
+    </div>
+    <p id="reset-notice" role="status"></p>
+  </footer>
+  <div id="announce" class="sr-only" role="status"></div>
+  <noscript>Enable JavaScript to play Rank Recall.</noscript>
+</body>
+</html>

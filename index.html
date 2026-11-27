@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Six short study games covering British Army ranks and unit names, map reading, kit checks, the NATO spelling alphabet, and Army values and standards.">
+  <title>Muster | Atlas Reid</title>
+  <link rel="icon" href="./muster.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="cards" viewBox="0 0 24 24"><rect x="8" y="6" width="12" height="15" rx="2"/><path d="m6 16-2-1a2 2 0 0 1-1-3l5-8a2 2 0 0 1 3-1l2 1m-1 9 2 2 3-3"/></symbol>
+      <symbol id="values" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.5 2.7 7.7 7.5 10 4.8-2.3 7.5-5.5 7.5-10V6z"/><path d="m8.6 11.8 2.4 2.4 4.5-4.8"/></symbol>
+      <symbol id="letters" viewBox="0 0 24 24"><path d="m2 17 4-11 4 11M3.3 14h5.4M14 7h3.2a2.6 2.6 0 0 1 0 5.2H14m0-5.2v10.5h3.6a2.7 2.7 0 0 0 0-5.4"/></symbol>
+      <symbol id="map" viewBox="0 0 24 24"><path d="m2.5 5.5 6-2.5 7 3 6-2.5v15l-6 2.5-7-3-6 2.5zM8.5 3v15m7-12v15"/></symbol>
+      <symbol id="units" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.2m-7 3.8v-3.8h14v3.8"/><rect x="2" y="15.5" width="6" height="5" rx="1"/><rect x="16" y="15.5" width="6" height="5" rx="1"/></symbol>
+      <symbol id="kit" viewBox="0 0 24 24"><path d="M9 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/><rect x="5" y="5" width="14" height="17" rx="4"/><path d="M8 13h8v5H8zm0-4h8"/></symbol>
+    </defs>
+  </svg>
+  <header class="muster-header">
+    <a class="brand" href="https://atlasreid.com/" aria-label="Atlas Reid home">Atlas Reid<span>.</span></a>
+    <h1>Muster</h1>
+    <nav class="muster-nav" aria-label="Collection"><a href="#games">Games</a></nav>
+  </header>
+  <main class="muster-content">
+    <p class="muster-intro">Six short games for British Army study, from recognising ranks and reading maps to checking your kit.</p>
+    <section id="games" aria-label="Practice games">
+      <article class="feature" aria-labelledby="rank-title">
+        <div class="feature-copy">
+          <span class="feature-label eyebrow"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>Memory game</span>
+          <h2 id="rank-title">Rank Recall</h2>
+          <p>Put a name to each badge, or try the titles used by different regiments. Study the cards, then test yourself.</p>
+          <div class="actions">
+            <a class="button primary" href="./rank-practice/index.html?mode=badges">Play insignia <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="./rank-practice/index.html?mode=names">Play regimental names</a>
+          </div>
+        </div>
+        <div class="specimens" aria-hidden="true">
+          <div class="deck-scene">
+            <div class="specimen-card back">
+              <div class="card-face"><div class="swatch" data-rank="major"></div></div>
+              <span>Major</span>
+            </div>
+            <div class="specimen-card front">
+              <div class="card-face"><div class="swatch" data-rank="sergeant"></div></div>
+              <span>Sergeant</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      <h2 class="section-title">More to play</h2>
+      <div class="resources">
+        <a class="resource map-resource" href="./map-reading/index.html">
+          <span class="resource-icon"><svg class="icon" aria-hidden="true"><use href="#map"/></svg></span>
+          <div><h3>Map Reading</h3><p>Recognise map symbols, then read four- and six-figure grid references on a practice map.</p></div>
+          <svg class="map-preview" viewBox="0 0 250 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="map-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0v34" fill="none" stroke="#779ca2" stroke-width="1.5"/></pattern></defs>
+            <rect width="250" height="100" fill="#eceddd"/>
+            <path d="M90 0h160v29c-30-10-37 5-63 15-22 8-42 3-57-9C113 21 104 6 90 0Z" fill="#cfdec3"/>
+            <g fill="none" stroke="#b4a17a" stroke-width=".8"><path d="M-10 54c40-48 79-54 115-10s78 39 154-1"/><path d="M-10 65c42-53 78-51 110-16s78 50 161 3"/><path d="M-10 77c49-61 77-51 109-16s82 46 161 4"/></g>
+            <path d="M66 104C71 77 58 60 89 53S133 42 140 23 163 6 176-6" fill="none" stroke="#91b5bf" stroke-width="4"/>
+            <rect width="250" height="100" fill="url(#map-grid)"/>
+            <path d="M-3 86 52 72 90 55 127 61 169 48 202 42 255 47" fill="none" stroke="#74634b" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="169" cy="48" r="8" fill="#f8f7f3" stroke="#426345" stroke-width="2"/><circle cx="169" cy="48" r="3" fill="#426345"/>
+          </svg>
+          <svg class="icon outward" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="resource" href="./army-unit-names/index.html">
+          <span class="resource-icon"><svg class="icon" aria-hidden="true"><use href="#units"/></svg></span>
+          <div><h3>Army Unit Names</h3><p>Compare the names different branches use for units at the same level.</p></div>
+          <svg class="icon outward" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="resource" href="./kit-check/index.html">
+          <span class="resource-icon alphabet-icon"><svg class="icon" aria-hidden="true"><use href="#kit"/></svg></span>
+          <div><h3>Kit Check</h3><p>Spot what’s missing, then recall the whole list. Play with sample kit or enter your own.</p></div>
+          <svg class="icon outward" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="resource" href="./spelling-alphabet/index.html">
+          <span class="resource-icon alphabet-icon"><svg class="icon" aria-hidden="true"><use href="#letters"/></svg></span>
+          <div><span class="eyebrow">26 code words</span><h3>Spelling Alphabet</h3><p>Type the NATO code word for each letter in a quick round or a full alphabet round.</p></div>
+          <svg class="icon outward" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="resource" href="./values-and-standards/index.html">
+          <span class="resource-icon"><svg class="icon" aria-hidden="true"><use href="#values"/></svg></span>
+          <div><span class="eyebrow">British Army</span><h3>Values and Standards</h3><p>Recall CDRILS and LAP, study each meaning, then apply it to a scenario.</p></div>
+          <svg class="icon outward" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="muster-footer"><span>Muster is an independent study collection by Atlas Reid.</span></footer>
+  <script src="./rank-practice/insignia.js"></script>
+  <script>
+    for (const swatch of document.querySelectorAll('[data-rank]')) {
+      swatch.innerHTML = window.rankInsignia(swatch.dataset.rank);
+    }
+  </script>
+</body>
+</html>
