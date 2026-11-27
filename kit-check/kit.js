@@ -1,11 +1,23 @@
 (function () {
   'use strict';
 
-  const example = [
-    ['Towel', 'towel'], ['Toothbrush', 'toothbrush'], ['Socks', 'socks'],
-    ['Notebook', 'notebook'], ['Pen', 'pen'], ['Water bottle', 'bottle'],
-    ['Soap', 'soap'], ['Comb', 'comb']
-  ];
+  const pirbright = 'pirbright-2013';
+  const archive = window.pirbrightKit;
+  const groups = archive.groups.map(group => ({
+    ...group,
+    id: group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  }));
+  const allEntries = groups.flatMap(group => group.items);
+  const entriesByName = new Map(allEntries.map(entry => [entry.name, entry]));
+  const itemIcons = new Map([
+    ['towel', 'towel'], ['toothbrush', 'toothbrush'], ['socks', 'socks'], ['notebook', 'notebook'],
+    ['pen', 'pen'], ['waterbottle', 'bottle'], ['soap', 'soap'], ['comb', 'comb']
+  ]);
+  for (const entry of allEntries) {
+    if (entry.icon) {
+      for (const label of [entry.name, ...(entry.aliases || [])]) itemIcons.set(normalise(label), entry.icon);
+    }
+  }
   const $ = id => document.getElementById(id);
   const prefix = 'muster.kit-check.v1.';
   const memory = new Map();
@@ -81,21 +93,70 @@
   }
 
   let custom = getCustomList();
-  let deck = (params.get('set') || read('set')) === 'custom' && custom.length ? 'custom' : 'example';
+  let deck = (params.get('set') || read('set')) === 'custom' && custom.length ? 'custom' : pirbright;
   let mode = (params.get('mode') || read('mode')) === 'recall' ? 'recall' : 'spot';
-  let view = (params.get('view') || read('view')) === 'study' ? 'study' : 'practice';
+  let view = (params.get('view') || read('view')) === 'practice' ? 'practice' : 'study';
+  let section = (deck === pirbright && params.get('section')) || read(pirbright + '.section') || 'all';
   let round;
   let editorOriginal;
 
-  const kit = () => deck === 'custom' ? custom : example.map(([name]) => name);
-  const roundKey = () => `${deck}.${mode}`;
-  const listName = () => deck === 'custom' ? 'My kit list' : 'Example list';
+  const selectedGroups = () => section === 'all' ? groups : groups.filter(group => group.id === section);
+  const kit = () => deck === 'custom' ? custom : selectedGroups().flatMap(group => group.items.filter(item => item.practice).map(item => item.name));
+  const listName = () => deck === 'custom' ? 'My joining list' : archive.title;
 
-  function answerKey(value) {
+  function roundKey(name = deck, type = mode, group = section) {
+    return name === pirbright && group !== 'all' ? `${name}.${group}.${type}` : `${name}.${type}`;
+  }
+
+  function availableGroups() {
+    return view === 'study' ? groups : groups.filter(group => group.items.some(item => item.practice));
+  }
+
+  function validateSection() {
+    if (deck === pirbright && !availableGroups().some(group => group.id === section)) section = 'all';
+  }
+
+  const numberWords = [
+    'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'
+  ];
+  const count = '(\\d+|' + numberWords.join('|') + ')';
+  const leadingCount = new RegExp('^' + count + '(?:\\s*x\\s+|\\s*×\\s*|\\s+)(?:(pairs?)\\s+of\\s+)?(.+)$', 'i');
+  const trailingCount = new RegExp('^(.+?)(?:\\s+x\\s*|\\s*×\\s*)' + count + '$', 'i');
+
+  function quantityAndName(value) {
+    const text = value.trim().toLowerCase();
+    const first = leadingCount.exec(text);
+    const last = !first && trailingCount.exec(text);
+    const number = first?.[1] || last?.[2];
+    const quantity = number === undefined ? null : /^\d+$/.test(number) ? Number(number) : numberWords.indexOf(number);
+    return {
+      quantity, unit: first?.[2] ? 'pair' : '',
+      name: normalise(first?.[3] || last?.[1] || text)
+    };
+  }
+
+  function itemLabel(line) {
+    return line.split(/\s+(?:\(|\[|[-–—]\s)/u)[0];
+  }
+
+  function matchesLine(typed, line) {
+    const target = quantityAndName(itemLabel(line));
+    if (typed.quantity !== null && (typed.quantity !== target.quantity || typed.unit !== target.unit)) return false;
+    return typed.name === target.name || typed.name + 's' === target.name || typed.name === target.name + 's';
+  }
+
+  function answerItem(value) {
     const key = normalise(value);
-    if (deck !== 'example') return key;
-    const aliases = { sock: 'socks', pairofsocks: 'socks', notepad: 'notebook', bottleofwater: 'waterbottle', barofsoap: 'soap' };
-    return Object.hasOwn(aliases, key) ? aliases[key] : key;
+    if (!key) return null;
+    const items = kit();
+    const exact = items.find(item => normalise(item) === key);
+    if (exact) return exact;
+    const typed = quantityAndName(value);
+    const matches = items.filter(item => matchesLine(typed, item) ||
+      (deck === pirbright && entriesByName.get(item).aliases?.some(alias =>
+        normalise(alias) === key || (typed.quantity !== null && matchesLine(typed, alias)))));
+    return matches.length === 1 ? matches[0] : null;
   }
 
   function fresh(targets) {
@@ -111,6 +172,10 @@
   }
 
   function loadRound() {
+    if (!kit().length) {
+      round = null;
+      return;
+    }
     const stored = read(roundKey());
     let valid = stored?.list === JSON.stringify(kit()) && typeof stored.draft === 'string';
     if (valid && mode === 'recall') {
@@ -137,6 +202,9 @@
     url.searchParams.set('view', view);
     url.searchParams.set('mode', mode);
     url.searchParams.set('set', deck);
+    if (deck === pirbright) save(pirbright + '.section', section);
+    if (deck === pirbright && section !== 'all') url.searchParams.set('section', section);
+    else url.searchParams.delete('section');
     try { history.replaceState(null, '', url); } catch { /* Some local file viewers restrict URL changes. */ }
   }
 
@@ -168,7 +236,7 @@
     grid.setAttribute('aria-label', label);
     for (const item of items) {
       const tile = node('li');
-      const picture = example.find(([name]) => normalise(name) === normalise(item))?.[1] || 'tag';
+      const picture = itemIcons.get(normalise(item)) || itemIcons.get(quantityAndName(itemLabel(item)).name) || 'tag';
       const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       icon.setAttribute('viewBox', '0 0 40 32');
       icon.setAttribute('aria-hidden', 'true');
@@ -213,7 +281,7 @@
   }
 
   function spotMisses() {
-    return round.questions.filter((q, i) => i < round.answers.length && answerKey(round.answers[i]) !== answerKey(q.target))
+    return round.questions.filter((q, i) => i < round.answers.length && answerItem(round.answers[i]) !== q.target)
       .map(q => q.target);
   }
 
@@ -252,11 +320,13 @@
       return;
     }
     const answer = round.answers[round.index];
-    const correct = answerKey(answer) === answerKey(q.target);
+    const correct = answerItem(answer) === q.target;
     const feedback = node('div', 'game-feedback kit-feedback');
     feedback.tabIndex = -1;
     feedback.dataset.result = correct ? 'correct' : 'wrong';
     feedback.append(node('strong', '', (correct ? 'Correct. ' : 'The missing item was ') + q.target + '.'));
+    const detail = deck === pirbright && entriesByName.get(q.target).detail;
+    if (detail) feedback.append(node('p', '', detail));
     if (answer && !correct) feedback.append(node('p', '', `Your answer was “${answer}”.`));
     panel.append(feedback);
     actions(button(round.index + 1 === total ? 'See results' : 'Next layout', () => {
@@ -269,19 +339,21 @@
 
   function recallResult() {
     const typed = lines(round.draft);
-    const keys = new Set(typed.map(answerKey));
-    const targets = new Set(round.targets.map(answerKey));
+    const matches = typed.map(answerItem);
+    const recalled = new Set(matches);
     return {
-      correct: round.targets.filter(item => keys.has(answerKey(item))),
-      missed: round.targets.filter(item => !keys.has(answerKey(item))),
-      extra: typed.filter(item => !targets.has(answerKey(item)))
+      correct: round.targets.filter(item => recalled.has(item)),
+      missed: round.targets.filter(item => !recalled.has(item)),
+      extra: typed.filter((item, index) => !round.targets.includes(matches[index]))
     };
   }
 
   function renderRecall() {
     if (!round.checked) {
       const retry = round.targets.length !== kit().length;
-      title(retry ? 'Missed items' : 'Whole-list recall', retry ? 'Recall the missing items' : 'What’s on your kit list?',
+      const sectionName = deck === pirbright && section !== 'all' && selectedGroups()[0].title;
+      const prompt = sectionName ? `What’s in the ${sectionName} section?` : 'What’s on your kit list?';
+      title(retry ? 'Missed items' : sectionName ? 'Section recall' : 'Whole-list recall', retry ? 'Recall the missing items' : prompt,
         `Write the ${round.targets.length === 1 ? 'item' : `${round.targets.length} items`} from memory, in any order.`);
       responseForm(true, value => {
         round.draft = value;
@@ -296,17 +368,27 @@
     itemList('Missed items', missed);
     itemList('Extra entries', extra);
     itemList('Recalled items', correct);
-    const again = button('Recall the full list again', () => newRound(), !missed.length);
+    const again = button(deck === pirbright && section !== 'all' ? 'Recall this section again' : 'Recall the full list again', () => newRound(), !missed.length);
     if (missed.length) actions(button('Retry missed items', () => newRound(missed), true), again);
     else actions(again);
   }
 
   function renderAside() {
-    aside.append(node('h2', 'game-aside-title', listName()));
-    aside.append(node('p', '', deck === 'custom' ? 'Your personal list, saved in this browser.' :
-      'These sample items are for memory practice. Use your joining instructions for your own packing list.'));
+    aside.append(node('h2', 'game-aside-title', view === 'study' ? 'About this list' : listName()));
+    if (deck === 'custom') {
+      aside.append(node('p', '', 'The items you copied from your joining instructions are saved in this browser.'));
+    } else {
+      aside.append(node('p', '', 'Practice covers the common packing items on the Pirbright list. Study also includes conditional items, optional extras, issued kit and things to leave at home.'));
+      const sources = node('p', 'kit-sources');
+      const packing = node('a', '', 'Packing list (pp. 8–9)');
+      packing.href = archive.source;
+      const paperwork = node('a', '', 'Joining paperwork (p. 7)');
+      paperwork.href = archive.documents;
+      sources.append(packing, document.createTextNode(' '), paperwork);
+      aside.append(sources);
+    }
     const stats = node('dl', 'game-stats');
-    const values = [['Items on list', kit().length]];
+    const values = [[deck === 'custom' ? 'Items on list' : 'Items to practise', kit().length]];
     if (view === 'practice' && mode === 'spot') {
       values.push(['Layouts checked', `${round.answers.length} of ${round.questions.length}`], ['Correct', round.answers.length - spotMisses().length]);
     } else if (view === 'practice' && round.checked) {
@@ -320,36 +402,79 @@
     aside.append(stats);
   }
 
+  function switchView(nextView) {
+    view = nextView;
+    validateSection();
+    chooseLocation();
+    loadRound();
+    move();
+  }
+
+  function renderStudy() {
+    const heading = deck === pirbright && section !== 'all' ? selectedGroups()[0].title : listName();
+    title('Study', heading);
+    if (kit().length) {
+      const label = deck === pirbright && section !== 'all' ? 'Practise this section' : 'Practise this list';
+      actions(button(label, () => switchView('practice'), true));
+    }
+    if (deck === 'custom') {
+      layout(custom, 'All items on your joining list');
+      return;
+    }
+    const sections = node('div', 'kit-study-groups');
+    for (const group of selectedGroups()) {
+      const block = node('section', 'kit-study-group');
+      const list = node('ul', 'kit-study-list');
+      for (const entry of group.items) {
+        const row = node('li');
+        row.append(node('strong', '', entry.name));
+        if (entry.status) row.append(node('span', 'kit-item-status', entry.status));
+        if (entry.detail) row.append(node('span', 'kit-item-note', entry.detail));
+        list.append(row);
+      }
+      if (section === 'all') block.append(node('h3', '', group.title));
+      block.append(list);
+      sections.append(block);
+    }
+    panel.append(sections);
+  }
+
+  function renderSections() {
+    $('section-control').hidden = deck === 'custom';
+    if (deck === 'custom') return;
+    const control = $('kit-section');
+    control.replaceChildren(new Option('All sections', 'all'));
+    for (const group of availableGroups()) control.add(new Option(group.title, group.id));
+    control.value = section;
+  }
+
   function render() {
     $('reset-notice').textContent = '';
     $('kit-set').value = deck;
     $('kit-set').querySelector('[value="custom"]').disabled = !custom.length;
     $('kit-mode').value = mode;
     $('mode-control').hidden = view === 'study';
-    $('edit-list').textContent = custom.length ? 'Edit my list' : 'Create my list';
+    $('edit-list').textContent = custom.length ? 'Edit my joining list' : 'Add my joining list';
+    renderSections();
     document.querySelectorAll('button[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     panel.replaceChildren();
     aside.replaceChildren();
-    if (view === 'study') {
-      title('Study', listName());
-      layout(kit(), 'All items in the selected kit list');
-      actions(button('Practise this list', () => {
-        view = 'practice';
-        chooseLocation();
-        move();
-      }, true));
-    } else if (mode === 'spot') renderSpot();
+    if (view === 'study') renderStudy();
+    else if (mode === 'spot') renderSpot();
     else renderRecall();
     renderAside();
   }
 
-  document.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => {
-    view = b.dataset.view;
-    chooseLocation();
-    move();
-  }));
+  document.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
   $('kit-set').addEventListener('change', event => {
     deck = event.target.value;
+    validateSection();
+    chooseLocation();
+    loadRound();
+    render();
+  });
+  $('kit-section').addEventListener('change', event => {
+    section = event.target.value;
     chooseLocation();
     loadRound();
     render();
@@ -395,15 +520,16 @@
     loadRound();
     editor.close();
     render();
-    $('kit-status').textContent = 'Your kit list is ready.';
+    $('kit-status').textContent = 'Your joining list is ready.';
   });
 
   const reset = $('reset-dialog');
   $('reset-progress').addEventListener('click', () => reset.showModal());
   reset.querySelector('form').addEventListener('submit', event => {
     if (event.submitter?.value !== 'reset') return;
-    for (const name of ['example', 'custom']) {
-      for (const type of ['spot', 'recall']) save(`${name}.${type}`, null);
+    for (const type of ['spot', 'recall']) {
+      for (const name of ['example', 'custom', pirbright]) save(roundKey(name, type, 'all'), null);
+      for (const group of groups) save(roundKey(pirbright, type, group.id), null);
     }
     loadRound();
     render();
@@ -413,11 +539,17 @@
   window.addEventListener('storage', event => {
     if (event.key === prefix + 'list' || event.key === null) {
       custom = getCustomList();
-      if (deck === 'custom' && !custom.length) deck = 'example';
+      if (deck === 'custom' && !custom.length) {
+        deck = pirbright;
+        validateSection();
+        chooseLocation();
+      }
     } else if (event.key !== prefix + roundKey()) return;
     loadRound();
     render();
   });
+  validateSection();
+  if (params.get('set') === 'example' || (params.get('set') === 'custom' && !custom.length)) chooseLocation();
   loadRound();
   render();
 })();

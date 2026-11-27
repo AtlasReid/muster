@@ -4,18 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F8F7F3">
-  <meta name="description" content="Memorise a personal kit list, spot the missing item and recall the whole list from memory.">
+  <meta name="description" content="Study the kit lists in Pirbright’s 2013 recruit joining instructions and practise recalling what to pack. Add your own joining list for your intake.">
   <title>Kit Check | Muster | Atlas Reid</title>
   <link rel="icon" href="../muster.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../practice-game.css">
   <link rel="stylesheet" href="../shell.css">
   <link rel="stylesheet" href="./styles.css">
+  <script defer src="./pirbright.js"></script>
   <script defer src="./kit.js"></script>
 </head>
 <body class="game-page kit">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <symbol id="kit-clothes" viewBox="0 0 40 32">
+        <path d="m15 4-6 2-5 7 6 4 3-4v15h14V13l3 4 6-4-5-7-6-2c-1 4-9 4-10 0Z"/>
+        <path d="M13 25h14M7 11l5 3m16 0 5-3"/>
+      </symbol>
+      <symbol id="kit-wash-kit" viewBox="0 0 40 32">
+        <path d="M9 12V7h7v5m-6-5V4h5v3m7 5 1-9 6 1-1 8"/>
+        <rect x="5" y="12" width="30" height="16" rx="4"/>
+        <path d="M9 17h22m-4 0v4"/>
+      </symbol>
+      <symbol id="kit-polish" viewBox="0 0 40 32">
+        <ellipse cx="20" cy="12" rx="14" ry="6"/>
+        <ellipse cx="20" cy="12" rx="8.5" ry="3"/>
+        <path d="M6 12v8c0 3.3 6.3 6 14 6s14-2.7 14-6v-8M7 19c4 5 22 5 26 0"/>
+      </symbol>
+      <symbol id="kit-brush" viewBox="0 0 40 32">
+        <g transform="rotate(-10 20 16)">
+          <rect x="5" y="7" width="30" height="8" rx="3"/>
+          <path d="M7 15v9h26v-9M11 17v7m4-7v7m5-7v7m5-7v7m4-7v7"/>
+        </g>
+      </symbol>
+      <symbol id="kit-sewing-kit" viewBox="0 0 40 32">
+        <rect x="6" y="7" width="14" height="3" rx="1.5"/>
+        <rect x="6" y="23" width="14" height="3" rx="1.5"/>
+        <path d="M8 10v13m10-13v13M8 14l10-2M8 18l10-2M8 22l10-2M24 27l6-21c1-3 5-2 4 1z"/>
+        <path d="m31 8 1-2"/>
+      </symbol>
+      <symbol id="kit-coat" viewBox="0 0 40 32">
+        <path d="M15 9c0-4 2-6 5-6s5 2 5 6l5 2 4 14-5 2-3-9v11H14V18l-3 9-5-2 4-14z"/>
+        <path d="m15 9 5 5 5-5m-5 5v15m-5-7 2-2m6 0 2 2"/>
+      </symbol>
+      <symbol id="kit-flip-flops" viewBox="0 0 40 32">
+        <g transform="rotate(12 12 16)">
+          <path d="M7 12c0-4 2-7 5-7s6 3 6 7c0 3-2 6-2 11 0 3-1 5-4 5s-5-2-5-6z"/>
+          <path d="m8 17 4-6 4 6"/>
+        </g>
+        <g transform="rotate(-12 27 15)">
+          <path d="M22 10c0-4 2-7 5-7s6 3 6 7c0 3-2 6-2 11 0 3-1 5-4 5s-5-2-5-6z"/>
+          <path d="m23 15 4-6 4 6"/>
+        </g>
+      </symbol>
+      <symbol id="kit-underwear" viewBox="0 0 40 32">
+        <path d="M5 8h30l-1 7c-4 0-8 4-10 10h-8c-2-6-6-10-10-10z"/>
+        <path d="M6 12h28M12 14c4 2 6 5 7 9m9-9c-4 2-6 5-7 9"/>
+      </symbol>
+      <symbol id="kit-swimwear" viewBox="0 0 40 32">
+        <path d="M9 6h22l2 17-10 2-3-8-3 8-10-2zM9 10h22m-11 0-3 5m3-5 4 4"/>
+        <path d="M5 28q3-3 6 0t6 0 6 0 6 0 6 0"/>
+      </symbol>
+      <symbol id="kit-lock" viewBox="0 0 40 32">
+        <rect x="10" y="14" width="20" height="15" rx="3"/>
+        <path d="M14 14V9a6 6 0 0 1 12 0v5m-6 8v3"/>
+        <circle cx="20" cy="20" r="1.6"/>
+      </symbol>
+      <symbol id="kit-hanger" viewBox="0 0 40 32">
+        <path d="M16 9a4 4 0 1 1 7 2l-3 3v2l15 9c1 1 1 3-1 3H6c-2 0-2-2-1-3l15-9"/>
+      </symbol>
+      <symbol id="kit-torch" viewBox="0 0 40 32">
+        <g transform="rotate(42 20 16)">
+          <path d="M14 4h12v6l-3 4v12a3 3 0 0 1-6 0V14l-3-4zM14 8h12m-9 6h6"/>
+          <path d="M20 17v4"/>
+        </g>
+      </symbol>
+      <symbol id="kit-watch" viewBox="0 0 40 32">
+        <path d="m15 10 1-8h8l1 8m0 12-1 8h-8l-1-8m14-9h2v5h-2"/>
+        <circle cx="20" cy="16" r="9"/><path d="M20 11v5l4 2"/>
+      </symbol>
+      <symbol id="kit-cash" viewBox="0 0 40 32">
+        <rect x="4" y="6" width="27" height="16" rx="2"/>
+        <circle cx="17.5" cy="14" r="3.6"/><path d="M8 10h2m15 8h2"/>
+        <path d="M10 25h14"/><circle cx="30" cy="23" r="5.5"/>
+      </symbol>
+      <symbol id="kit-pegs" viewBox="0 0 40 32">
+        <path d="m6 28 16-22 5 3-2 3-3-2L8 27zM18 28 31 6l4 2-1 3-3-1-11 17z"/>
+      </symbol>
+      <symbol id="kit-bungee" viewBox="0 0 40 32">
+        <path d="M6 9V6a3 3 0 0 1 6 0v6m16 9v5a3 3 0 0 0 6 0v-3"/>
+        <path d="M10 12h4v3h-4zM26 18h4v3h-4zM11 15c0 15 17 17 17 6m-15-6c0 11 13 13 13 6"/>
+      </symbol>
+      <symbol id="kit-twisters" viewBox="0 0 40 32">
+        <path d="M8 19c-7 5-3 11 2 8l7-5m6-12 6-5c5-4 9 1 4 5l-3 2"/>
+        <path d="m10 20 13-12c2-2 6 1 4 3L14 23c-2 2-6-1-4-3zM13 17l2 5m2-9 2 5m2-9 2 5"/>
+      </symbol>
+      <symbol id="kit-deodorant" viewBox="0 0 40 32">
+        <path d="M15 10a5 5 0 0 1 10 0m-11 0h12v5l1 3v8c0 2-1 3-3 3h-8c-2 0-3-1-3-3v-8l1-3zM14 14h12m-9 7h6"/>
+      </symbol>
+      <symbol id="kit-marker" viewBox="0 0 40 32">
+        <path d="m7 22 17-17c1-1 3-1 4 0l3 3c1 1 1 3 0 4L14 29z"/>
+        <path d="m21 8 7 7M8 23l-3 4-1 3 5-1 3-3m13-15 5-5"/>
+      </symbol>
       <symbol id="kit-towel" viewBox="0 0 40 32"><path d="M7 5h24a2 2 0 0 1 2 2v19H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2ZM9 26a3 3 0 0 1 0-6h24M10 23h20M24 6v13m3-13v13"/></symbol>
       <symbol id="kit-toothbrush" viewBox="0 0 40 32"><path d="m6 25 4 1 17-12 6-1 2-3-2-4-10 3-1 4L6 22zM22 13l12-4M25 8l1 3m2-4 1 3m2-4 1 3"/></symbol>
       <symbol id="kit-socks" viewBox="0 0 40 32"><path d="M13 4h10v12c0 2-1 4-3 5l-8 6c-3 2-7-2-4-5l5-6zM13 8h10m3-3h6v14c0 2-1 4-3 5l-8 5c-2 1-4 0-5-1"/></symbol>
@@ -32,22 +122,26 @@
     <h1>Kit Check</h1>
     <nav class="muster-nav" aria-label="Game views">
       <a class="muster-back" href="../index.html#games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6"/></svg>Muster games</a>
-      <button type="button" data-view="practice" aria-pressed="true">Practice</button>
-      <button type="button" data-view="study" aria-pressed="false">Study</button>
+      <button type="button" data-view="practice" aria-pressed="false">Practice</button>
+      <button type="button" data-view="study" aria-pressed="true">Study</button>
     </nav>
   </header>
   <main class="muster-content">
-    <p class="muster-intro">Learn your kit list, spot what’s missing from a layout, then try recalling the whole list.</p>
+    <p class="muster-intro">Study <a href="https://bootcampmilitaryfitnessinstitute.com/wp-content/uploads/2014/01/joining-instructions-atc-pirbright-se-je-2013-11-07.pdf#page=8">Army Training Centre Pirbright’s 2013 packing list</a>, publicly archived by <a href="https://bootcampmilitaryfitnessinstitute.com/">Boot Camp &amp; Military Fitness Institute</a>. For your own intake, use your current joining instructions.</p>
     <div class="game-toolbar kit-toolbar">
       <div class="kit-control">
         <label for="kit-set">Kit list</label>
-        <div class="set-select"><select id="kit-set"><option value="example">Example list</option><option value="custom" disabled>My kit list</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="set-select"><select id="kit-set"><option value="pirbright-2013">Pirbright, 2013</option><option value="custom" disabled>My joining list</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="kit-control" id="section-control">
+        <label for="kit-section">Section</label>
+        <div class="set-select"><select id="kit-section"></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
       </div>
       <div class="kit-control" id="mode-control">
         <label for="kit-mode">Mode</label>
         <div class="set-select"><select id="kit-mode"><option value="spot">Spot the missing item</option><option value="recall">Whole-list recall</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
       </div>
-      <button class="kit-edit" type="button" id="edit-list" aria-haspopup="dialog" aria-controls="list-dialog">Create my list</button>
+      <button class="kit-edit" type="button" id="edit-list" aria-haspopup="dialog" aria-controls="list-dialog">Add my joining list</button>
     </div>
     <div class="game-workspace">
       <section id="game-panel" aria-label="Kit practice"></section>
@@ -58,11 +152,11 @@
   </main>
   <dialog id="list-dialog" aria-labelledby="list-title" aria-describedby="list-help">
     <form id="list-form">
-      <h2 id="list-title">My kit list</h2>
-      <p id="list-help">Copy the items from your joining instructions, one per line. Your list is saved in this browser.</p>
+      <h2 id="list-title">My joining list</h2>
+      <p id="list-help">Paste just the kit items from your joining instructions, one per line. Include quantities and any conditions for bringing an item. Your list is saved in this browser.</p>
       <label for="kit-items">Kit items</label>
-      <textarea id="kit-items" rows="8" class="game-input" required autofocus></textarea>
-      <p id="edit-note"></p>
+      <textarea id="kit-items" rows="8" class="game-input" aria-describedby="list-help edit-note" required autofocus></textarea>
+      <p id="edit-note" role="status"></p>
       <div class="game-actions">
         <button type="button" id="cancel-list" class="game-secondary">Cancel</button>
         <button type="submit" class="game-primary">Save my list</button>
@@ -72,7 +166,7 @@
   <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
     <form method="dialog">
       <h2 id="reset-title">Reset Kit Check progress?</h2>
-      <p id="reset-description">This clears your practice rounds and recall answers for both lists. Your own kit list stays saved.</p>
+      <p id="reset-description">This clears your practice rounds and recall answers for both lists. Your joining list stays saved.</p>
       <div class="reset-actions">
         <button type="submit" value="cancel" autofocus>Cancel</button>
         <button type="submit" value="reset">Reset progress</button>
@@ -82,7 +176,7 @@
   <footer class="muster-footer">
     <span>A Muster game by Atlas Reid</span>
     <div class="footer-actions">
-      <a href="https://jobs.army.mod.uk/how-to-join/training/soldier-training/">Army Jobs training guide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://bootcampmilitaryfitnessinstitute.com/wp-content/uploads/2014/01/joining-instructions-atc-pirbright-se-je-2013-11-07.pdf#page=8">Pirbright kit list, 2013 (PDF) <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <button type="button" id="reset-progress" class="reset-trigger" aria-haspopup="dialog" aria-controls="reset-dialog">Reset progress</button>
     </div>
     <p id="reset-notice" role="status"></p>

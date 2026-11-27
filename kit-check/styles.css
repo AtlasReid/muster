@@ -1,6 +1,7 @@
 .kit-toolbar, .kit-control { display: flex; flex-wrap: wrap; align-items: center; }
 .kit-toolbar { gap: 10px 24px; }
-.kit-control { gap: 8px; }
+.kit-control { gap: 8px; min-width: 0; max-width: 100%; }
+.kit-control .set-select, .kit-control select { max-width: 100%; }
 .kit [hidden] { display: none !important; }
 .kit button.kit-edit {
   padding: 6px 0; min-height: 40px; background: transparent; border: 0;
@@ -19,11 +20,32 @@
   background: #fcfbf6; color: var(--ink); text-align: center; font-size: 14px; overflow-wrap: anywhere;
 }
 .kit-layout svg { width: 40px; height: 32px; color: #52654c; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.kit-study-groups { margin-top: 22px; }
+.kit-study-group + .kit-study-group { margin-top: 28px; }
+.kit-study-group h3 {
+  margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--tint-line);
+  font: 400 clamp(22px, 2.5vw, 28px)/1.2 var(--serif); letter-spacing: -.025em;
+}
+.kit-study-list { margin: 0; padding: 0; list-style: none; }
+.kit-study-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+  column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere;
+}
+.kit-study-list strong { grid-area: 1 / 1; color: var(--ink); font-size: 16px; font-weight: 600; }
+.kit-item-note { grid-column: 1 / -1; margin-top: 3px; color: var(--text); font-size: 14px; }
+.kit-item-status {
+  grid-area: 1 / 2; max-width: 20ch; padding: 2px 8px; border-radius: 4px;
+  background: var(--tint); color: #335039; font: 600 12px/1.5 var(--sans);
+}
 .kit :is(input, textarea).game-input { width: 100%; font: 16px/1.5 var(--sans); color: var(--ink); }
 .kit textarea.game-input { display: block; resize: vertical; }
 .kit .kit-recall-form textarea { flex-basis: 100%; }
 .kit #game-aside:has(.game-stats) p { color: #e3e9dc; }
 .kit #game-aside p + p { margin-top: 9px; }
+.kit-sources { display: grid; justify-items: start; gap: 6px; }
+.kit-sources a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.kit #game-aside:has(.game-stats) a { color: #f0f4e8; }
+.kit #game-aside:has(.game-stats) a:focus-visible { outline-color: #ffda8c; }
 .kit .kit-match-list { margin: 5px 0 14px; padding-left: 21px; overflow-wrap: anywhere; }
 .kit-feedback { overflow-wrap: anywhere; }
 #list-dialog {
@@ -37,3 +59,11 @@
 #list-dialog .game-actions { justify-content: end; }
 #edit-note:not(:empty) { margin-top: 10px; }
 .kit textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .kit-control { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); width: 100%; }
+  .kit-control select { width: 100%; }
+  .kit-study-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+  .kit-item-note { order: 1; flex-basis: 100%; margin: 0; }
+}
+.kit .muster-intro a { color: var(--accent); text-underline-offset: 3px; }
